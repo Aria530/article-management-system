@@ -1,0 +1,99 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title></title>
+    <script src="js/jquery-1.4.1.js"></script>
+    <script src="js/detail1.js"></script>
+    <script src="js/identity.js"></script>
+    <link rel="stylesheet" href="css/style1.css" type="text/css" media="all" />
+</head>
+
+<body>
+    <div id="info"></div>
+    <div id="hearder2" class="clearfix">
+        <div class="logo-name">期末作业之文章管理系统</div>
+        <div class="form-tools">
+            <form id="search" name="search" method="post">
+                <div class="tools-link">
+                    <a href="login.html" target="_blank">作者登录入口</a>&nbsp;&nbsp;|&nbsp;&nbsp;
+                    <a href="login.html" target="_blank">管理员登录入口</a>&nbsp;&nbsp;|&nbsp;&nbsp;
+                    <a href="login.html" target="_blank" id="logout">退出登录</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div id="menu-box" class="clearfix">
+        <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="list1.html">文章列表</a></li>
+            <li><a href="form1.html">文章发布</a></li>
+            <li><a href="list-pic1.html">个人中心</a></li>
+        </ul>
+    </div>
+    <div id="slider-box" style="background:url(images/slider4.jpg) center center;"></div>
+    <!-- detail -->
+    <div id="detail2-box" class="clearfix">
+        <div class="tit-80"><a href="list-text1.html">文章中心</a> - 查看详情</div>
+        <div class="tabula-box">
+            <div class="max-tit">文章中心</div>
+            <ul>
+                <li><a href="list1.html">小说</a></li>
+                <li><a href="list1.html">散文</a></li>
+                <li><a href="list1.html">新闻</a></li>
+            </ul>
+        </div>
+        <div class="content-box">
+            <h1>文章详情</h1>
+            <div class="content1">
+                <div>
+                    <div id="title" style="text-align:center"></div>
+                    <div id="author" style="text-align:center"></div>
+                    <div id="content"></div>
+                </div>
+            </div>
+            <div class="content2">
+                <h1>文章评论</h1>
+                <div id="commentList_container"></div>
+            </div>
+            <h1 style="text-align:center">评论发布</h1>
+            <div class="content">
+                <!-- form -->
+                <div class="body_main clearfix">
+                    <div id="register" class="register clearfix">
+                        <form id="form" action="#" method="post" onSubmit="return check();">
+                            <div id="form_submit" class="form_submit clearfix">
+                                <div class="fieldset">
+                                    <div class="field-group" align="center">
+                                        <span class="control-group" id="textarea1">
+                                            <textarea name="textarea" id="comment" class="textarea-style" style="width: 300px; height: 150px;"></textarea>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="div_submit" class="div_submit" align="center">
+                                <input type="reset" name="reset" id="reset" value="重置" style="width:60px; height:40px;text-align:center">
+                                <input type="button" id="btn_comment" value="保存" style="width:60px; height:40px;text-align:center">
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="tcdPageCode"></div>
+        </div>
+    </div>
+    <script src="js/jquery-1.8.3.min.js"></script>
+    <script src="js/jquery.page.js"></script>
+    <script>
+        $(".tcdPageCode").createPage({
+            pageCount: 100,
+            current: 1,
+            backFn: function (p) {
+                //console.log(p);
+            }
+        });
+
+    </script>
+    <div id="div6">Copyright &copy; 文章管理系统 </div>
+</body>
+</html>

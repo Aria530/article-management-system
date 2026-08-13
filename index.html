@@ -1,0 +1,182 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>文章管理系统</title>
+    <link rel="stylesheet" href="css/style1.css" type="text/css" media="all" />
+    <script src="js/jquery-1.4.1.js"></script>
+    <script type="text/javascript">
+       
+        var currentUser
+
+        $(document).ready(function () {
+            userIsLogin();
+        });
+
+        function userIsLogin() {
+            $.ajax({
+                type: "Post",
+                // 方法所在页面和方法名
+                url: "../Server/ArticleManage.aspx/userIsLogin",
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (data) {
+                    currentUser = data.d;
+                    if (currentUser == null) {
+                        return;
+                    }
+                    else {
+                        $("#info").html("欢迎" + currentUser.name);
+                    }
+                },
+                error: function (er) {
+                }
+            });
+        }
+
+        //首页文章分类
+        function getArticleListA(Class) {
+            $.ajax({
+                type: "Post", //http通信传参方式
+                url: "../server/ArticleManage.aspx/getArticleListA", //服务器端资源
+                contentType: "application/json; charset=utf-8", //客户端传值
+                dataType: "json", //服务器传值格式
+                //回调函数：
+                success: function (data) {
+                    articleList = data.d;
+                    var aStr1 = "<ul>";
+                    var aStr2 = "<ul>";
+                    var aStr3 = "<ul>";
+                    var a = 0;
+                    var b = 0;
+                    var c = 0;
+                    for (var i = 0; i < articleList.length; i++) {
+                        if (articleList[i].type == '小说') {
+                            if (a < 5) {
+                                aStr1 += "<li class='text'><a href='detail1.html?id=" + articleList[i].ArticleID + "'>" + articleList[i].ArticleTitle + " ——" + articleList[i].Author + '</a><span>' + articleList[i].time + "</span></li>";
+                                a++;
+                            }
+                        }
+                        else if (articleList[i].type == '散文') {
+                            if (b < 5) {
+                                aStr2 += "<li class='text'><a href='detail1.html?id=" + articleList[i].ArticleID + "'>" + articleList[i].ArticleTitle + " ——" + articleList[i].Author + '</a><span>' + articleList[i].time + "</span></li>";
+                                b++;
+                            }
+                        }
+                        else if (articleList[i].type == '新闻') {
+                            if (c < 5) {
+                                aStr3 += "<li class='text'><a href='detail1.html?id=" + articleList[i].ArticleID + "'>" + articleList[i].ArticleTitle + " ——" + articleList[i].Author + '</a><span>' + articleList[i].time + "</span></li>";
+                                c++;
+                            }
+                        }
+                    }
+                    aStr1 += "</ul>";
+                    aStr2 += "</ul>";
+                    aStr3 += "</ul>";
+                        $("#articleList_container1").html(aStr1);
+                        $("#articleList_container2").html(aStr2);
+                        $("#articleList_container3").html(aStr3);
+                },
+                error: function (err) {
+                    alert(err);
+                }
+            });
+        }
+
+    </script>
+</head>
+
+<body>
+    <div id="info">
+    </div>
+    <div id="hearder2" class="clearfix">
+        <div class="logo-name">期末作业之文章管理系统</div>
+        <div class="form-tools">
+            <form id="search" name="search" method="post">
+                <div class="tools-link">
+                    <a href="login.html" target="_blank">作者登录入口</a>&nbsp;&nbsp;|&nbsp;&nbsp;
+                    <a href="login.html" target="_blank">管理员登录入口</a>&nbsp;&nbsp;|&nbsp;&nbsp;
+                    <a href="login.html" target="_blank" id="logout">退出登录</a>
+                </div>
+                <div class="search-box">
+                    <input type="text" name="textfield" id="textfield" class="input-text" placeholder="请输入搜索关键词">
+                    <input type="image" src="images/search.png" class="input-submit" />
+                </div>
+            </form>
+        </div>
+    </div>
+    <div id="menu-box" class="clearfix">
+        <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="list1.html">文章列表</a></li>
+            <li><a href="form1.html">文章发布</a></li>
+            <li><a href="list-pic1.html">个人中心</a></li>
+        </ul>
+    </div>
+    <div id="slider-box" style="background:url(images/slider1.jpg) center center;"></div>
+    <div id="index1-div1" class="clearfix">
+        <div class="index1-left675">
+            <div class="title-box">中心简介<a href="detail1.html" class="title-more" title="查看更多"><img src="images/12.gif"></a></div>
+            <p>
+                <img src="images/p-img.jpg" align="left">基础教育语文研究中心基础，教育语文研究中心基础教育语文，研究中心基础教育语文研究中心基础教育语文研究中心。基础教育语文研究中心基础，教育语文研究中心基础教育语文，研究中心基础教育语文研究中心基础教育语文研究中心。基础教育语文研究中心基础，教育语文研究中心基础教育语文，研究中心基础教育语文研究中心基础教育语文研究中心。
+
+                基础教育语文研究中心基础，教育语文研究中心基础教育语文，研究中心基础教育语文研究中心基础教育语文研究中心。基础教育语文研究中心基础，教育语文研究中心基础教育语文，研究中心基础教育语文研究中心基础教育语文研究中心...<a href="detail1.html">查看更多...</a>
+            </p>
+        </div>
+        <div class="index1-right300">
+            <div class="title-box">
+               <a href="javascript:void(0)" onclick="getArticleListA('')">小说</a>
+            </div>
+            <div id="articleList_container1">
+            </div>
+        </div>
+    </div>
+    <div id="index1-div2" class="clearfix">
+        <div class="index1-left675">
+            <div class="index1-li-box">
+                <div class="index1-left330">
+                    <div class="title-box">
+                       <a href="javascript:void(0)" onclick="getArticleListA('散文')">散文</a>
+                    </div>
+                    <div id="articleList_container2">
+                    </div>
+                </div>
+                <div class="index1-right330">
+                    <div class="title-box">
+                       <a href="javascript:void(0)" onclick="getArticleListA('新闻')">新闻</a>
+                    </div>
+                    <div id="articleList_container3">
+                    </div>
+                </div>
+            </div>
+            <!-- slider end -->
+        </div>
+        <div class="index1-right300">
+            <div class="index1-login-box">
+                <div class="title-box">用户登录</div>
+                <form id="form1" name="form1" method="post">
+                    <input type="text" name="textfield2" id="name" placeholder="用户名" class="index1-uname">
+                    <input type="password" name="password" id="psw" placeholder="密码" class="index1-upass">
+                    <div class="index1-t-link">
+                        <input type="checkbox" name="checkbox" id="checkbox" class="index1-chek">记住密码
+                        <a href="forgetpass.html" target="_blank">忘记密码？</a>
+                    </div>
+                    <input type="submit" name="submit" id="btn_login" value="登录" class="index1-input-login">
+                    <input type="button" name="button" id="btn_register" value="注册" class="index1-input-but" onClick="window.open('register.html')">
+                </form>
+            </div>
+        </div>
+    </div>
+    <div id="div6">Copyright &copy; 2023 文章管理系统</div>
+    <style>
+        .copyrights {
+            text-indent: -9999px;
+            height: 0;
+            line-height: 0;
+            font-size: 0;
+            overflow: hidden;
+        }
+    </style>
+</body>
+</html>
+

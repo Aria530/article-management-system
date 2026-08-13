@@ -1,0 +1,155 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title></title>
+    <link rel="stylesheet" href="css/style1.css" type="text/css" media="all" />
+    <script src="js/jquery-1.4.1.js"></script>
+    <script src="js/identity.js"></script>
+    <script>
+        var id;
+        function getQueryStringByName(name) {
+            var result = location.search.match(new RegExp("[\?\&]" + name + "=([^\&]+)", "i"));
+            if (result == null || result.length < 1) {
+                return "";
+            }
+            return result[1];
+        }
+
+        $(document).ready(function () {
+            var id = getQueryStringByName("id");
+            up(id);
+        })
+
+        function up(ArticleID) {
+            id = ArticleID;
+            var objson = "{'ArticleID':'" + ArticleID + "'}";
+            $.ajax({
+                type: "Post",
+                url: "../server/ArticleManage.aspx/GetArtNo",
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                data: objson,
+                success: function (data) {
+                    var sss = data.d[0];
+                    $("#title").val(sss.ArticleTitle);
+                    $("#content").val(sss.ArticleContent);
+                    $("#author").val(sss.Author)
+                    $("#type").val(sss.type)
+
+                },
+                error: function (err) {
+                    alert(err);
+                }
+            });
+        }
+        $(document).ready(function () {
+            $("#update").click(function () {
+                if (currentUser === null) {
+                    alert("用户未登录")
+                    window.location = "list1.html";
+                } else if (currentUser.role === "用户") {
+                    alert("无权限修改");
+                } else {
+                    var title = $("#title").val();
+                    var content = $("#content").val();
+                    var author = $("#author").val();
+                    var type = $("#type").val();
+                    var objson = "{'title':'" + title + "','content':'" + content + "','author':'" + author + "','type':'" + type + "','id':'" + id + "'}";
+                    $.ajax({
+                        type: "Post",
+                        url: "../server/ArticleManage.aspx/saveArticle", //服务器端资源
+                        contentType: "application/json; charset=utf-8",
+                        dataType: "json",
+                        data: objson,
+                        success: function (data) {
+                            var i = data.d;
+                            if (i > 0) {
+                                alert("编辑成功");
+                                window.location = "list1.html";
+
+                            }
+                            else {
+                                alert("编辑失败");
+                            }
+                        },
+                        error: function (err) {
+                            alert(err);
+                        }
+                    });
+                }
+            });
+        })
+    </script>
+</head>
+<body>
+    <div id="hearder2" class="clearfix">
+        <div class="logo-name">期末作业之文章管理系统</div>
+        <div class="form-tools">
+            <form id="search" name="search" method="post">
+                <div class="tools-link">
+                    <a href="login.html" target="_blank">作者登录入口</a>&nbsp;&nbsp;|&nbsp;&nbsp;
+                    <a href="login.html" target="_blank">管理员登录入口</a>&nbsp;&nbsp;|&nbsp;&nbsp;
+                    <a href="login.html" target="_blank" id="logout">退出登录</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div id="menu-box" class="clearfix">
+        <div id="menu-box" class="clearfix">
+            <ul>
+                <li><a href="index.html">首页</a></li>
+                <li><a href="list1.html">文章列表</a></li>
+                <li><a href="form1.html">文章发布</a></li>
+                <li><a href="list-pic1.html">个人中心</a></li>
+            </ul>
+        </div>
+    </div>
+    <div id="slider-box" style="background:url(images/slider4.jpg) center center;"></div>
+    <!-- detail -->
+    <div id="detail2-box" class="clearfix">
+        <div class="tit-80"><a href="list1.html">文章中心</a> - 查看详情</div>
+        <div class="tabula-box">
+            <div class="max-tit">文章中心</div>
+            <ul>
+                <li><a href="list1.html">小说</a></li>
+                <li><a href="list1.html">散文</a></li>
+                <li><a href="list1.html">新闻</a></li>
+            </ul>
+        </div>
+        <div class="content-box">
+            <h1 style="text-align:center">文章修改</h1>
+            <div class="content">
+                <!-- form -->
+                <div class="body_main clearfix">
+                    <div id="register" class="register clearfix">
+                        <form id="form" action="#" onSubmit="return check();">
+                            <div id="form_submit" class="form_submit clearfix">
+                                <div class="fieldset">
+                                    <div class="field-group">
+                                        <input class="register_input" type="text" style="margin: 10px; width: 200px; height: 30px;" id="title" placeholder="请输入文章标题" />
+                                        <input class="register_input" type="text" style="margin: 10px; width: 200px; height: 30px;" id="author" placeholder="请输入作者" />
+                                        <div class="field-group">
+                                            <label class="required title">文章类型：</label>
+                                            <span class="control-group" id="mobile_input">
+                                                <select id="type">
+                                                    <option value="小说">小说</option>
+                                                    <option value="散文">散文</option>
+                                                    <option value="新闻">新闻</option>
+                                                </select>
+                                            </span>
+                                        </div>
+                                        <textarea name="textarea" id="content" class="textarea-style" style="margin:10px; width: 500px; height: 200px;" placeholder="请输入内容"></textarea><br />&nbsp;&nbsp;&nbsp;&nbsp;
+                                        <input type="reset" name="reset" id="reset" value="重置" style=" width:60px;height:40px;" class='button_button disabled'>&nbsp;&nbsp;&nbsp;&nbsp;
+                                        <button id="update" style=" width:60px;height:40px;">保存修改</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="div6">Copyright &copy; 文章管理中心 2023</div>
+</body>
+</html>

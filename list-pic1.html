@@ -1,0 +1,70 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>文章管理系统</title>
+    <link rel="stylesheet" href="css/style1.css" type="text/css" media="all" />
+    <script src="js/jquery-1.4.1.js"></script>
+    <script src="js/personalcenter.js"></script>
+    <script src="js/articleEditor.js"></script>
+    <script src="js/articleNew.js"></script>
+    <script src="js/del.js"></script>
+</head>
+
+<body>
+    <div id="hearder2" class="clearfix">
+        <div class="logo-name">期末作业之文章管理系统</div>
+        <div class="form-tools">
+            <form id="search" name="search" method="post">
+                <div class="tools-link">
+                    <a href="login.html" target="_blank">作者登录入口</a>&nbsp;&nbsp;|&nbsp;&nbsp;
+                    <a href="login.html" target="_blank">管理员登录入口</a>&nbsp;&nbsp;|&nbsp;&nbsp;
+                    <a href="login.html" target="_blank" id="logout">退出登录</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div id="menu-box" class="clearfix">
+        <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="list1.html">文章列表</a></li>
+            <li><a href="form1.html">文章发布</a></li>
+            <li><a href="list-pic1.html">个人中心</a></li>
+        </ul>
+    </div>
+    <div id="slider-box" style="background:url(images/slider4.jpg) center center;"></div>
+    <div id="detail2-box" class="clearfix">
+        <div class="tit-80"><a href="list-text1.html">个人中心</a> - 查看详情</div>
+        <div class="tabula-box">
+            <div class="max-tit">个人中心</div>
+            <img src="images/user.png" style="width:230px;" />
+            <p style="text-align:center">用户</p>
+            <div id="info" style="text-align:center"></div>
+            <ul>
+                <li>我的文章</li>
+                <button type="button" id="btn_savearticle" style="width:60px; height:40px;">发布文章</button>
+            </ul>
+
+        </div>
+        <div class="content-box" style="text-align:right">
+            <h1>文章列表</h1>
+            <div id="articleList">
+            </div>
+            <div class="tcdPageCode"></div>
+        </div>
+    </div>
+    <div id="div6">Copyright &copy; 文章管理系统 </div>
+    <script src="js/jquery-1.8.3.min.js"></script>
+    <script src="js/jquery.page.js"></script>
+    <script>
+        $(".tcdPageCode").createPage({
+            pageCount: 100,
+            current: 1,
+            backFn: function (p) {
+                //console.log(p);
+            }
+        });
+    </script>
+
+</body>
+</html>

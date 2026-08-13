@@ -1,0 +1,108 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title></title>
+    <script src="js/jquery-1.4.1.js"></script>
+    <script src="js/articleList.js"></script>
+    <script src="js/articleseek.js"></script>
+    <script src="js/identity.js"></script>
+    <script>
+        function del(ArticleID) {
+            if (currentUser === null) {
+                alert("用户未登录");
+            } else if (currentUser.role === "用户") {
+                alert("无权限删除");
+            } else {
+                var objson = "{'ArticleID':'" + ArticleID + "'}";
+                $.ajax({
+                    type: "Post",
+                    url: "../server/ArticleManage.aspx/del",
+                    contentType: "application/json; charset=utf-8",
+                    dataType: "json",
+                    data: objson,
+                    success: function (data) {
+                        var i = data.d;
+                        if (i > 0) {
+                            alert("删除成功")
+                            window.location = "list1.html";
+                        }
+                        else {
+                            alert("删除失败")
+                        }
+                    },
+                    error: function (err) {
+                        alert(err);
+                    }
+                });
+            }
+        }
+
+    </script>
+    <script>
+
+    </script>
+    <link rel="stylesheet" href="css/style1.css" type="text/css" media="all" />
+</head>
+
+<body>
+    <div id="info"></div>
+    <div id="hearder2" class="clearfix">
+        <div class="logo-name">期末作业之文章管理系统</div>
+        <div class="form-tools">
+            <form id="search" name="search" method="post">
+                <div class="tools-link">
+                    <a href="login.html" target="_blank">作者登录入口</a>&nbsp;&nbsp;|&nbsp;&nbsp;
+                    <a href="login.html" target="_blank">管理员登录入口</a>&nbsp;&nbsp;|&nbsp;&nbsp;
+                    <a href="login.html" target="_blank" id="logout">退出登录</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div id="menu-box" class="clearfix">
+        <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="list1.html">文章列表</a></li>
+            <li><a href="form1.html">文章发布</a></li>
+            <li><a href="list-pic1.html">个人中心</a></li>
+        </ul>
+    </div>
+    <div id="slider-box" style="background:url(images/slider1.jpg) center center;"></div>
+    <!-- detail -->
+    <div id="detail2-box" class="clearfix">
+        <div class="tit-80"><a href="list-text1.html">文章中心</a> - 查看详情</div>
+        <div class="search-box" style="text-align:right">
+            <input type="text" name="textfield" class="input-text" placeholder="请输入搜索关键词" style="width: 200px; height: 20px; font-size: 20px;" id="seek" />
+            <input type="button" class="input-submit" value="搜索" id="btn_seek" />
+            <input type="image" src="images/search.png" class="input-submit" />
+        </div>
+        <div class="tabula-box">
+            <div class="max-tit">文章中心</div>
+            <ul>
+                <li><a href="javascript:void(0)" onclick="getArticleList('小说')">小说</a></li>
+                <li><a href="javascript:void(0)" onclick="getArticleList('散文')">散文</a></li>
+                <li><a href="javascript:void(0)" onclick="getArticleList('新闻')">新闻</a></li>
+            </ul>
+        </div>
+        <div class="content-box" style="text-align:right">
+            <h1>文章列表</h1>
+            <div id="articleList_container">
+
+            </div>
+            <div class="tcdPageCode"></div>
+        </div>
+    </div>
+    <script src="js/jquery-1.8.3.min.js"></script>
+    <script src="js/jquery.page.js"></script>
+    <script>
+        $(".tcdPageCode").createPage({
+            pageCount: 100,
+            current: 1,
+            backFn: function (p) {
+                //console.log(p);
+            }
+        });
+    </script>
+    <div id="div6">Copyright &copy; 文章管理系统</div>
+</body>
+</html>
